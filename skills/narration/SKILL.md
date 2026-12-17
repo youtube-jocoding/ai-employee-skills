@@ -23,7 +23,7 @@ description: 나레이션 대본(텍스트)을 복제한 목소리로 읽어 문
 |---|---|---|---|
 | MiniMax | `MINIMAX_API_KEY` | `MINIMAX_VOICE_ID` | `AIEDITOR_MINIMAX_MODEL` (기본 `speech-2.8-hd`), `MINIMAX_API_HOST` (기본 `https://api.minimax.io`) |
 | ElevenLabs | `ELEVENLABS_API_KEY` | `ELEVENLABS_VOICE_ID` | `AIEDITOR_ELEVENLABS_MODEL` (기본 `eleven_v4`) |
-| Fish Audio | `FISH_AUDIO_API_KEY` | `FISH_VOICE_ID` | `AIEDITOR_FISH_MODEL` (기본 `s2.1-pro`, `drama-3` 가능) |
+| Fish Audio | `FISH_AUDIO_API_KEY` | `FISH_VOICE_ID` | `AIEDITOR_FISH_MODEL` (기본 `s2.1-pro`, `drama-3`·`s3-pro` 가능) |
 
 그 밖의 선택 변수:
 
@@ -224,6 +224,7 @@ Fish drama-3의 새 문장에서 0.09 낮아졌고, 이 스킬 시험에서도 E
 기본값은 **Fish Audio `s2.1-pro`**입니다. 한 사람의 나레이션으로 여러 서비스를 블라인드로 비교했을 때 진짜 녹음과 가장 헷갈린 것이 이 모델이었습니다. 한 사람, 적은 문장으로 본 결과이니 내 목소리로 직접 들어 보고 정하세요.
 
 - 연기 지시(예: 놀란 듯이)는 `drama-3`가 더 잘 따랐습니다. 대신 응답이 느리고 요금이 높습니다. 바꾸려면 `~/.hermes/.env`에 `AIEDITOR_FISH_MODEL=drama-3`을 넣습니다.
+- Fish Audio는 2026년 12월부터 새 모델 `s3-pro`를 권합니다. 요청 형식, 대괄호 연기 지시, 값(100만 바이트에 15달러)이 `s2.1-pro`와 같아 `AIEDITOR_FISH_MODEL=s3-pro`만 넣으면 바뀝니다. 이 스킬로 만들어 비교해 보지는 않았으므로 기본값은 그대로 둡니다.
 - 다른 서비스를 쓰려면 `--provider minimax|elevenlabs` 또는 `NARRATION_PROVIDER`를 바꿉니다. 서비스마다 키와 복제 음성 ID가 따로 필요합니다.
 - 기본값을 바꿀 곳은 `scripts/narrate.py`의 `DEFAULT_PROVIDER` 한 줄 또는 `NARRATION_PROVIDER`입니다.
 - 아주 빠르게 읽는 구간은 어떤 서비스도 실제 속도를 내지 못했습니다. `--target-rate`를 올려도 느린 후보만 표시될 뿐 빨라지지는 않습니다.

@@ -39,7 +39,7 @@ from separate import separate
 LEG_SCRIPT = {"scribe": "scribe.py", "mai": "mai.py", "whisper": "whisper_mlx.py", "qwen": "qwen.py"}
 LEG_ENV = {"scribe": "ELEVENLABS_API_KEY", "mai": "OPENROUTER_API_KEY"}
 LEG_MODULE = {"whisper": "mlx_whisper", "qwen": "mlx_audio"}
-KEYTERM_LEGS = ("scribe", "whisper", "qwen")      # MAI-Transcribe-2 takes no vocabulary hint
+KEYTERM_LEGS = ("scribe", "whisper", "qwen")      # MAI-Transcribe-2.5 accepts a phrase list, but mai.py does not send one
 
 
 def run_leg(leg: str, wav: Path, out: Path, language: str, keyterms: Path | None, env_file: str | None,

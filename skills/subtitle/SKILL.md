@@ -1,6 +1,6 @@
 ---
 name: subtitle
-description: 리뷰 영상 자막 초벌 스킬. 영화·드라마 리뷰 영상(해설자 나레이션 + 작품 속 대사 + 음악·효과음)의 자막을 한 번에 만든다. 작품 제목을 주면 작품 용어집(등장인물·배우·작중 용어)을 찾거나 새로 만들어, 여러 음성 인식기(Scribe v3, MAI-Transcribe-2, mlx-whisper, Qwen3-ASR)의 입력·호스트 에이전트의 큐별 판정 기준·판정 뒤 자동 용어 교정에 모두 쓴다. 코드가 단어 타임스탬프에 맞춰 cues.json·SRT·검수 대상 목록을 만든다. 끝나면 브라우저 검수 화면(영상과 함께 의심 자막만 확인·수정, scripts/review.py)을 띄워 주소를 알려 줄 수 있다. 외부 반출 없는 --local-only 모드 포함. 자막 초벌, 자막 검수 줄이기, 자막 검수 화면, 받아쓰기, 영화 리뷰 자막, movie recap subtitles, multi-ASR subtitle draft 요청에 사용.
+description: 리뷰 영상 자막 초벌 스킬. 영화·드라마 리뷰 영상(해설자 나레이션 + 작품 속 대사 + 음악·효과음)의 자막을 한 번에 만든다. 작품 제목을 주면 작품 용어집(등장인물·배우·작중 용어)을 찾거나 새로 만들어, 여러 음성 인식기(Scribe v3, MAI-Transcribe-2.5, mlx-whisper, Qwen3-ASR)의 입력·호스트 에이전트의 큐별 판정 기준·판정 뒤 자동 용어 교정에 모두 쓴다. 코드가 단어 타임스탬프에 맞춰 cues.json·SRT·검수 대상 목록을 만든다. 끝나면 브라우저 검수 화면(영상과 함께 의심 자막만 확인·수정, scripts/review.py)을 띄워 주소를 알려 줄 수 있다. 외부 반출 없는 --local-only 모드 포함. 자막 초벌, 자막 검수 줄이기, 자막 검수 화면, 받아쓰기, 영화 리뷰 자막, movie recap subtitles, multi-ASR subtitle draft 요청에 사용.
 ---
 
 # subtitle
@@ -171,7 +171,7 @@ description: 리뷰 영상 자막 초벌 스킬. 영화·드라마 리뷰 영상
 
 용어집은 세 군데에 쓰인다.
 
-1. **키텀**: 표준 표기와 줄임 이름을 Scribe(`keyterms`), whisper(프롬프트), Qwen(핫워드)에 보낸다. MAI-Transcribe-2는 받지 않는다.
+1. **키텀**: 표준 표기와 줄임 이름을 Scribe(`keyterms`), whisper(프롬프트), Qwen(핫워드)에 보낸다. MAI-Transcribe-2.5에는 보내지 않는다(모델은 단어 목록을 받지만 이 스킬은 아직 쓰지 않는다).
 2. **판정 기준**: `judge_input.json`의 `glossary`로 판정자에게 준다.
 3. **자동 교정**: 판정 뒤 `finalize.py`가 표준 표기의 근사 오인식을 고친다. 통째 어절(조사 제외)만, 3음절 이상만, 자모 거리 1 이하만, 금지어 제외. 고친 큐는 `glossary_fix` 표시와 `_was`가 남고 `balanced`에서는 `medium`이 된다. 끄려면 `--no-glossary-fix`, 등록된 오표기만 고치려면 `--no-fuzzy`.
 
@@ -187,7 +187,7 @@ description: 리뷰 영상 자막 초벌 스킬. 영화·드라마 리뷰 영상
 
 ## 시험에서 확인된 것 (2026-11-12, 영화 리뷰 영상 3편 각 9분, 정답지는 화면 자막 OCR)
 
-- 인식기 하나만 쓸 때 글자 오류율: MAI-Transcribe-2 3.5%, Scribe v3 4.4%, Scribe v2 5.1~5.2%, Qwen3-ASR 10.7%, whisper large-v3 15.6%. 판정 후 2.2~2.8%.
+- 인식기 하나만 쓸 때 글자 오류율: MAI-Transcribe-2 3.5%, Scribe v3 4.4%, Scribe v2 5.1~5.2%, Qwen3-ASR 10.7%, whisper large-v3 15.6%. 판정 후 2.2~2.8%. 두 번째 인식기가 MAI-Transcribe-2일 때 잰 값이고, 2026-12-17에 기본값을 MAI-Transcribe-2.5로 바꾼 뒤에는 다시 재지 않았다.
 - Scribe v3는 v2보다 대사에서 낫고, 숫자를 아라비아 숫자로 돌려주며, 단어 시각은 v2와 거의 같다. 그래서 뼈대로 쓴다.
 - 보컬 분리(Demucs)는 일관된 이득이 없었다. 기본은 끈다.
 - whisper는 이전 문맥 조건을 끄면 음악 밑 대사를 통째로 빠뜨린다. 그래서 켜 두었고, 가끔 생기는 반복 문구는 교차 확인에서 드러난다.

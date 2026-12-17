@@ -37,7 +37,7 @@ Windows에서는 파이썬과 키 파일의 자리가 다르다. `python scripts
 | Fish Audio 키 | `FISH_AUDIO_API_KEY` | 나레이션(Fish) |
 | Fish 음성 ID | `FISH_VOICE_ID` | 나레이션(Fish). 음성 페이지 주소 끝의 32자 |
 | 나레이션 기본 서비스 | `NARRATION_PROVIDER` | `fish`, `minimax`, `elevenlabs` 중 하나를 입력 |
-| OpenRouter 키 | `OPENROUTER_API_KEY` | 자막의 두 번째 받아쓰기(MAI-Transcribe-2) |
+| OpenRouter 키 | `OPENROUTER_API_KEY` | 자막의 두 번째 받아쓰기(MAI-Transcribe-2.5) |
 | ElevenLabs 키 | `ELEVENLABS_API_KEY` | 자막·쇼츠의 받아쓰기(Scribe v3) |
 | Sume 키 | `SUME_API_KEY` | 웹툰 컷 영상(Seedance) |
 | Gemini 키 | `GEMINI_API_KEY` | 쇼츠 강조 자막의 예비(없어도 됨) |

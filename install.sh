@@ -92,7 +92,7 @@ PY
   if [ "${HERMES_DRY:-}" = "1" ]; then echo "   (시험) 등록할 목록: $LIST"
   else hermes config set skills.external_dirs "$LIST" >/dev/null && echo "   스킬 폴더를 등록했습니다: $LIST" || { echo "   등록하지 못했습니다"; rc=1; }
   fi
-  # 받아쓰기는 클라우드 두 개(Scribe v3, MAI-Transcribe-2)만 쓰게 한다. 로컬 인식기는 따로 깔아야 한다.
+  # 받아쓰기는 클라우드 두 개(Scribe v3, MAI-Transcribe-2.5)만 쓰게 한다. 로컬 인식기는 따로 깔아야 한다.
   ENVF="$HOME/.hermes/.env"
   if [ "${HERMES_DRY:-}" != "1" ]; then
     mkdir -p "$HOME/.hermes"; touch "$ENVF"; chmod 600 "$ENVF"

@@ -18,7 +18,7 @@ ITEMS = [
     ("ELEVENLABS_API_KEY", "key", "ElevenLabs 키",
      "elevenlabs.io 로그인 > 왼쪽 아래 프로필 > API Keys > Create Key", "자막·쇼츠의 받아쓰기(Scribe v3), 나레이션 대조, ElevenLabs 목소리"),
     ("OPENROUTER_API_KEY", "key", "OpenRouter 키",
-     "openrouter.ai/settings/keys > Create Key (Credits 에 금액을 충전해 둔다)", "자막의 두 번째 받아쓰기(MAI-Transcribe-2)"),
+     "openrouter.ai/settings/keys > Create Key (Credits 에 금액을 충전해 둔다)", "자막의 두 번째 받아쓰기(MAI-Transcribe-2.5)"),
     ("GEMINI_API_KEY", "key", "Gemini 키",
      "aistudio.google.com/apikey > Create API key", "쇼츠 강조 자막 고르기의 예비(없어도 됨)"),
     ("MINIMAX_API_KEY", "key", "MiniMax 키",

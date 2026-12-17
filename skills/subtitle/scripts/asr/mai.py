@@ -1,9 +1,10 @@
-"""Microsoft MAI-Transcribe-2 via OpenRouter -> unified word JSON (timed leg).
+"""Microsoft MAI-Transcribe-2.5 via OpenRouter -> unified word JSON (timed leg).
 
   python asr/mai.py <audio.wav> -o out.json [--language ko]
 
 Cloud leg: uploads audio (as 64 kbps mono MP3 chunks <= 600 s, cut at silences).
 Never used in --local-only mode.
+Same request, response and price as MAI-Transcribe-2 ($0.10 per audio hour). To use the previous model: --model microsoft/mai-transcribe-2
 Output: {model, lang, text, segments, words:[{start,end,text}], usage_cost_usd}
 """
 from __future__ import annotations
@@ -18,7 +19,7 @@ from _chunking import probe_duration, detect_silences, plan_chunks, extract_chun
 from common import load_env, write_json
 
 URL = "https://openrouter.ai/api/v1/audio/transcriptions"
-DEFAULT_MODEL = "microsoft/mai-transcribe-2"
+DEFAULT_MODEL = "microsoft/mai-transcribe-2.5"
 
 
 def call_mai(audio: Path, fmt: str, key: str, language: str | None, model: str) -> dict:

@@ -1,6 +1,6 @@
 # AI 직원 스킬 묶음
 
-조코딩 맥북가이버 2화(지무비 편)에서 AI 직원에게 넣은 스킬을 누구나 쓸 수 있게 정리한 묶음입니다. [Hermes Agent](https://hermes-agent.nousresearch.com)에 넣고 Slack에서 한 줄로 시킵니다.
+[조코딩 맥북가이버 2화(지무비 편)](https://www.youtube.com/watch?v=70fqh_KXjeY)에서 AI 직원에게 넣은 스킬을 누구나 쓸 수 있게 정리한 묶음입니다. [Hermes Agent](https://hermes-agent.nousresearch.com)에 넣고 Slack에서 한 줄로 시킵니다.
 
 지금 들어 있는 것은 영상 편집팀의 일(자막, 쇼츠, 내레이션, 컷 영상)입니다. AI 직원에게 맡길 수 있는 일은 편집만이 아닙니다. 스킬은 일하는 법을 적은 폴더(`SKILL.md` 한 장과 실행 프로그램)라서, 다른 일도 같은 모양으로 만들어 옆에 넣으면 됩니다. 내 일을 스킬로 만드는 방법은 아래 안내의 '내 일에 응용하기'에 있습니다.
 
@@ -12,7 +12,7 @@
 
 | 스킬 | 하는 일 | 필요한 키 |
 | --- | --- | --- |
-| [`subtitle`](skills/subtitle) | 영상 자막 초벌. 받아쓰기 모델 두 개(Scribe v3, MAI-Transcribe-2)의 결과를 맞춰 보고, 갈린 곳만 에이전트가 판정합니다. 틀렸을 만한 자막부터 보여 주는 검수 화면과 SRT가 나옵니다 | `ELEVENLABS_API_KEY`, `OPENROUTER_API_KEY` |
+| [`subtitle`](skills/subtitle) | 영상 자막 초벌. 받아쓰기 모델 두 개(Scribe v3, MAI-Transcribe-2.5)의 결과를 맞춰 보고, 갈린 곳만 에이전트가 판정합니다. 틀렸을 만한 자막부터 보여 주는 검수 화면과 SRT가 나옵니다 | `ELEVENLABS_API_KEY`, `OPENROUTER_API_KEY` |
 | [`shorts`](skills/shorts) | 롱폼의 한 구간을 세로 쇼츠 초안으로. 장면마다 사람 쪽으로 구도를 잡고, 자막을 짧게 다시 나눕니다. 미리보기 mp4, 프리미어용 XML, SRT가 나옵니다 | `ELEVENLABS_API_KEY` |
 | [`narration`](skills/narration) | 대본을 복제한 목소리로 읽습니다. 문장마다 후보를 여러 개 만들고 받아쓰기로 대조해 틀리게 읽은 것을 걸러 냅니다 | `FISH_AUDIO_API_KEY`, `FISH_VOICE_ID`, `ELEVENLABS_API_KEY`(대조용) |
 | [`cutvideo`](skills/cutvideo) | 컷 이미지 한 장을 5~8초 영상으로. GPU가 없으면 Seedance 2.5(Sume, 유료)로 만들고, 값을 먼저 알립니다 | `SUME_API_KEY` |
@@ -46,6 +46,18 @@ hermes gateway restart
 ```bash
 ONLY="subtitle glossary keys" bash install.sh
 ```
+
+### 이미 설치했다면: 새 버전으로 바꾸기
+
+`install.sh`는 이미 있는 스킬 폴더를 건너뜁니다. 내가 고친 설명서와 용어집을 지키기 위해서입니다. 새 버전은 Claude 데스크톱 앱의 Code 탭에서 아래처럼 시켜 받습니다.
+
+```
+~/ai-employee/ai-employee-skills 에서 git pull 로 스킬 묶음을 새로 받아 줘. 그다음 ~/ai-employee/skills 에 설치된 스킬과 비교해서, 새로 바뀐 부분만 반영해 줘. 내가 고친 설명서, 설정, 용어집은 그대로 두고, 겹치는 곳이 있으면 어느 쪽을 쓸지 먼저 물어봐. 끝나면 hermes gateway restart 로 다시 띄우고 무엇이 바뀌었는지 알려 줘.
+```
+
+바뀐 것:
+
+- 2026-12-17: 자막의 두 번째 받아쓰기를 MAI-Transcribe-2에서 **MAI-Transcribe-2.5**로 바꿨습니다. 영상에 나온 것은 2이고, 12월 3일에 나온 다음 모델이 2.5입니다. 값은 한 시간 분량에 0.1달러로 같고, 키도 그대로 씁니다. 바뀐 파일은 `skills/subtitle/scripts/asr/mai.py`입니다.
 
 ### Windows
 
@@ -115,20 +127,21 @@ Windows에서 달라지는 점입니다.
 - **쇼츠 예시**: `skills/shorts/data/`의 두 파일은 비어 있습니다. Claude에게 내 채널의 쇼츠가 있는 곳을 알려 주고 "이 예시로 data 를 채워 줘"라고 하면, 후보 고르기와 강조 자막이 그 예시를 따라갑니다. 넣는 꼴은 각 파일의 `_comment`에 있습니다.
 - **용어집**: 작품 제목을 주고 자막을 시키면 `skills/subtitle/glossary/`에 작품별 파일이 생깁니다. "○○를 용어집에 등록해 줘"로 쌓습니다.
 - **발음**: "'Seedance'는 '시댄스'로 읽어. 발음 사전에 등록해 줘"라고 하면 `skills/narration/glossary/readings.json`에 쌓입니다.
-- **목소리 모델**: 연기 지시가 중요하면 Slack에서 "앞으로 drama-3 모델로 만들도록 스킬을 업데이트해 줘"라고 합니다(키 파일의 `AIEDITOR_FISH_MODEL=drama-3`). 값이 더 비쌉니다.
+- **목소리 모델**: 연기 지시가 중요하면 Slack에서 "앞으로 drama-3 모델로 만들도록 스킬을 업데이트해 줘"라고 합니다(키 파일의 `AIEDITOR_FISH_MODEL=drama-3`). 값이 더 비쌉니다. 12월에 나온 `s3-pro`도 같은 자리에 넣어 쓸 수 있습니다(`AIEDITOR_FISH_MODEL=s3-pro`). 값은 기본 모델 `s2.1-pro`와 같습니다. 이 묶음으로 만들어 들어 보지는 않았으니 같은 문장으로 비교해 보고 정합니다.
 
 ## 확인한 것과 확인하지 못한 것 (2026-11-30)
 
 확인한 것은 이 묶음을 빈 폴더에 설치해 돌려 본 결과입니다.
 
 - 설치 스크립트가 끝까지 돌고 실행 환경 세 개가 만들어집니다.
-- 자막: 1분 구간을 Scribe v3와 MAI-Transcribe-2로 실제로 받아써 자막 42개와 SRT가 나왔습니다. 용어집과 검수 화면의 단위 시험 22개가 통과했습니다.
+- 자막: 1분 구간을 Scribe v3와 MAI-Transcribe-2(그때의 기본값)로 실제로 받아써 자막 42개와 SRT가 나왔습니다. 용어집과 검수 화면의 단위 시험 22개가 통과했습니다.
 - 쇼츠: 30초 구간으로 세로 미리보기, 프리미어용 XML, SRT가 26초 만에 나왔습니다.
 - 나레이션: 호출 없이 미리 보는 모드에서 숫자 읽기와 연기 지시 변환이 됩니다.
 - 컷 영상: Sume 키 확인과 Seedance 2.5 견적이 나옵니다.
 
 확인하지 못한 것입니다.
 
+- 2026-12-17에 바꾼 MAI-Transcribe-2.5는 이 묶음으로 실제 영상을 받아써 보지 않았습니다. 요청과 응답의 형식이 2와 같다는 것은 조코딩의 다른 편집 도구에서 한국어 녹음으로 확인했습니다(단어마다 시각이 나옵니다). 글자 오류율은 다시 재지 않았습니다.
 - 나레이션의 실제 합성과 컷 영상의 실제 생성은 이 묶음의 형태로는 돌려 보지 않았습니다(정리하기 전의 스킬로는 촬영 때 돌았습니다).
 - Slack에서 에이전트가 이 묶음의 스킬로 일하는 것, 다른 맥에서의 설치는 확인하지 않았습니다.
 - 내 GPU의 MiniMax H3로 만드는 길은 들어 있지만 이 묶음의 형태로는 확인하지 않았습니다.
